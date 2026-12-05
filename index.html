@@ -1,12 +1,77 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TrustLink | Global Connections</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrustLink | Global Connections</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#17243b}
+header{background:#102746;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+.logo span{color:#e6bd72}
+select{padding:10px;border-radius:8px;border:1px solid #ccc;font-size:15px}
+main{text-align:center;padding:85px 20px 65px}
+h1{font-size:clamp(34px,7vw,58px);margin:10px 0;color:#102746}
+.subtitle{font-size:19px;color:#65738a;max-width:650px;margin:18px auto;line-height:1.7}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:30px}
+a.btn{padding:14px 24px;border-radius:8px;text-decoration:none;font-weight:bold}
+.primary{background:#173b64;color:white}
+.secondary{border:1px solid #173b64;color:#173b64}
+section{padding:35px 6%;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;max-width:1050px;margin:25px auto}
+.card{background:white;padding:28px 20px;border-radius:13px;box-shadow:0 4px 18px #1027460c}
+.card h3{color:#173b64}
+.card p{color:#68758a;line-height:1.6}
+footer{text-align:center;padding:25px;background:#102746;color:#dce5ef}
+</style>
 </head>
 <body>
-  <h1>TrustLink</h1>
-  <p>Connecting people, businesses and opportunities worldwide.</p>
+<header>
+<div class="logo">Trust<span>Link</span></div>
+<select id="language" aria-label="Choose language">
+<option value="en">English</option>
+<option value="zh">中文</option>
+<option value="ar">العربية</option>
+</select>
+</header>
+<main>
+<h1 id="title">Connecting the World</h1>
+<p class="subtitle" id="description">A global platform bringing people, businesses and opportunities together.</p>
+<div class="actions">
+<a href="#services" class="btn primary" id="explore">Explore Platform</a>
+<a href="mailto:contact@trustlink.com" class="btn secondary" id="contact">Contact Us</a>
+</div>
+</main>
+<section id="services">
+<h2 id="servicesTitle">Discover TrustLink</h2>
+<div class="cards">
+<div class="card"><h3 id="card1">Global Business</h3><p id="text1">Connect with businesses and partners worldwide.</p></div>
+<div class="card"><h3 id="card2">Services</h3><p id="text2">Discover services and solutions in one place.</p></div>
+<div class="card"><h3 id="card3">Opportunities</h3><p id="text3">Find new opportunities and build connections.</p></div>
+</div>
+</section>
+<footer id="footer">TrustLink — Connecting people worldwide.</footer>
+<script>
+const translations={
+en:{title:"Connecting the World",description:"A global platform bringing people, businesses and opportunities together.",explore:"Explore Platform",contact:"Contact Us",servicesTitle:"Discover TrustLink",card1:"Global Business",text1:"Connect with businesses and partners worldwide.",card2:"Services",text2:"Discover services and solutions in one place.",card3:"Opportunities",text3:"Find new opportunities and build connections.",footer:"TrustLink — Connecting people worldwide."},
+zh:{title:"连接世界",description:"一个连接全球个人、企业和商业机会的平台。",explore:"探索平台",contact:"联系我们",servicesTitle:"探索 TrustLink",card1:"全球商务",text1:"与世界各地的企业和合作伙伴建立联系。",card2:"服务",text2:"在一个平台上发现各种服务和解决方案。",card3:"商业机会",text3:"发现新机会，建立新的合作关系。",footer:"TrustLink — 连接世界各地的人们。"},
+ar:{title:"نربط العالم معاً",description:"منصة عالمية تجمع الأفراد والشركات والفرص في مكان واحد.",explore:"اكتشف المنصة",contact:"اتصل بنا",servicesTitle:"اكتشف TrustLink",card1:"الأعمال العالمية",text1:"تواصل مع الشركات والشركاء من جميع أنحاء العالم.",card2:"الخدمات",text2:"اكتشف الخدمات والحلول في مكان واحد.",card3:"الفرص",text3:"اكتشف فرصاً جديدة وابنِ علاقات تجارية.",footer:"TrustLink — نربط الناس حول العالم."}
+};
+const language=document.getElementById("language");
+function changeLanguage(lang){
+const t=translations[lang];
+Object.keys(t).forEach(id=>document.getElementById(id).textContent=t[id]);
+document.documentElement.lang=lang;
+document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+localStorage.setItem("trustlink-language",lang);
+}
+language.addEventListener("change",e=>changeLanguage(e.target.value));
+const saved=localStorage.getItem("trustlink-language")||"en";
+language.value=saved;
+changeLanguage(saved);
+</script>
 </body>
 </html>
+
