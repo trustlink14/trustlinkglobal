@@ -80,6 +80,19 @@ changeLanguage(saved);
 
   <button type="button">Search</button>
 </section>
+<script>
+const searchInput = document.querySelector('#search input');
+const searchButton = document.querySelector('#search button');
+
+searchButton.addEventListener('click', function () {
+  const query = searchInput.value.trim();
+  if (!query) {
+    alert('Please enter a company, product or service.');
+    return;
+  }
+  alert('Search request: ' + query);
+});
+</script>
 </body>
 </html>
 
